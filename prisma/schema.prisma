@@ -77,7 +77,8 @@ model VerificationToken {
 model Bracket {
   id        String    @id @default(cuid())
   title     String
-  status    String    @default("OPEN") // OPEN, CLOSED
+  status    String    @default("OPEN")
+  createdAt DateTime  @default(now()) // Add this line
   items     Item[]
   matchups  Matchup[]
 }

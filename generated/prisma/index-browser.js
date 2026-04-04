@@ -169,7 +169,8 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
 exports.Prisma.BracketScalarFieldEnum = {
   id: 'id',
   title: 'title',
-  status: 'status'
+  status: 'status',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.ItemScalarFieldEnum = {

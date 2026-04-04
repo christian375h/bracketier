@@ -7032,18 +7032,21 @@ export namespace Prisma {
     id: string | null
     title: string | null
     status: string | null
+    createdAt: Date | null
   }
 
   export type BracketMaxAggregateOutputType = {
     id: string | null
     title: string | null
     status: string | null
+    createdAt: Date | null
   }
 
   export type BracketCountAggregateOutputType = {
     id: number
     title: number
     status: number
+    createdAt: number
     _all: number
   }
 
@@ -7052,18 +7055,21 @@ export namespace Prisma {
     id?: true
     title?: true
     status?: true
+    createdAt?: true
   }
 
   export type BracketMaxAggregateInputType = {
     id?: true
     title?: true
     status?: true
+    createdAt?: true
   }
 
   export type BracketCountAggregateInputType = {
     id?: true
     title?: true
     status?: true
+    createdAt?: true
     _all?: true
   }
 
@@ -7143,6 +7149,7 @@ export namespace Prisma {
     id: string
     title: string
     status: string
+    createdAt: Date
     _count: BracketCountAggregateOutputType | null
     _min: BracketMinAggregateOutputType | null
     _max: BracketMaxAggregateOutputType | null
@@ -7166,6 +7173,7 @@ export namespace Prisma {
     id?: boolean
     title?: boolean
     status?: boolean
+    createdAt?: boolean
     items?: boolean | Bracket$itemsArgs<ExtArgs>
     matchups?: boolean | Bracket$matchupsArgs<ExtArgs>
     _count?: boolean | BracketCountOutputTypeDefaultArgs<ExtArgs>
@@ -7175,21 +7183,24 @@ export namespace Prisma {
     id?: boolean
     title?: boolean
     status?: boolean
+    createdAt?: boolean
   }, ExtArgs["result"]["bracket"]>
 
   export type BracketSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
     status?: boolean
+    createdAt?: boolean
   }, ExtArgs["result"]["bracket"]>
 
   export type BracketSelectScalar = {
     id?: boolean
     title?: boolean
     status?: boolean
+    createdAt?: boolean
   }
 
-  export type BracketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "status", ExtArgs["result"]["bracket"]>
+  export type BracketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "status" | "createdAt", ExtArgs["result"]["bracket"]>
   export type BracketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | Bracket$itemsArgs<ExtArgs>
     matchups?: boolean | Bracket$matchupsArgs<ExtArgs>
@@ -7208,6 +7219,7 @@ export namespace Prisma {
       id: string
       title: string
       status: string
+      createdAt: Date
     }, ExtArgs["result"]["bracket"]>
     composites: {}
   }
@@ -7636,6 +7648,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Bracket", 'String'>
     readonly title: FieldRef<"Bracket", 'String'>
     readonly status: FieldRef<"Bracket", 'String'>
+    readonly createdAt: FieldRef<"Bracket", 'DateTime'>
   }
     
 
@@ -10325,7 +10338,8 @@ export namespace Prisma {
   export const BracketScalarFieldEnum: {
     id: 'id',
     title: 'title',
-    status: 'status'
+    status: 'status',
+    createdAt: 'createdAt'
   };
 
   export type BracketScalarFieldEnum = (typeof BracketScalarFieldEnum)[keyof typeof BracketScalarFieldEnum]
@@ -10757,6 +10771,7 @@ export namespace Prisma {
     id?: StringFilter<"Bracket"> | string
     title?: StringFilter<"Bracket"> | string
     status?: StringFilter<"Bracket"> | string
+    createdAt?: DateTimeFilter<"Bracket"> | Date | string
     items?: ItemListRelationFilter
     matchups?: MatchupListRelationFilter
   }
@@ -10765,6 +10780,7 @@ export namespace Prisma {
     id?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    createdAt?: SortOrder
     items?: ItemOrderByRelationAggregateInput
     matchups?: MatchupOrderByRelationAggregateInput
   }
@@ -10776,6 +10792,7 @@ export namespace Prisma {
     NOT?: BracketWhereInput | BracketWhereInput[]
     title?: StringFilter<"Bracket"> | string
     status?: StringFilter<"Bracket"> | string
+    createdAt?: DateTimeFilter<"Bracket"> | Date | string
     items?: ItemListRelationFilter
     matchups?: MatchupListRelationFilter
   }, "id">
@@ -10784,6 +10801,7 @@ export namespace Prisma {
     id?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    createdAt?: SortOrder
     _count?: BracketCountOrderByAggregateInput
     _max?: BracketMaxOrderByAggregateInput
     _min?: BracketMinOrderByAggregateInput
@@ -10796,6 +10814,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Bracket"> | string
     title?: StringWithAggregatesFilter<"Bracket"> | string
     status?: StringWithAggregatesFilter<"Bracket"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Bracket"> | Date | string
   }
 
   export type ItemWhereInput = {
@@ -11235,6 +11254,7 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
     items?: ItemCreateNestedManyWithoutBracketInput
     matchups?: MatchupCreateNestedManyWithoutBracketInput
   }
@@ -11243,6 +11263,7 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
     items?: ItemUncheckedCreateNestedManyWithoutBracketInput
     matchups?: MatchupUncheckedCreateNestedManyWithoutBracketInput
   }
@@ -11251,6 +11272,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUpdateManyWithoutBracketNestedInput
     matchups?: MatchupUpdateManyWithoutBracketNestedInput
   }
@@ -11259,6 +11281,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUncheckedUpdateManyWithoutBracketNestedInput
     matchups?: MatchupUncheckedUpdateManyWithoutBracketNestedInput
   }
@@ -11267,18 +11290,21 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
   }
 
   export type BracketUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BracketUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ItemCreateInput = {
@@ -11788,18 +11814,21 @@ export namespace Prisma {
     id?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type BracketMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type BracketMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type BracketScalarRelationFilter = {
@@ -12814,6 +12843,7 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
     matchups?: MatchupCreateNestedManyWithoutBracketInput
   }
 
@@ -12821,6 +12851,7 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
     matchups?: MatchupUncheckedCreateNestedManyWithoutBracketInput
   }
 
@@ -12844,6 +12875,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     matchups?: MatchupUpdateManyWithoutBracketNestedInput
   }
 
@@ -12851,6 +12883,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     matchups?: MatchupUncheckedUpdateManyWithoutBracketNestedInput
   }
 
@@ -12858,6 +12891,7 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
     items?: ItemCreateNestedManyWithoutBracketInput
   }
 
@@ -12865,6 +12899,7 @@ export namespace Prisma {
     id?: string
     title: string
     status?: string
+    createdAt?: Date | string
     items?: ItemUncheckedCreateNestedManyWithoutBracketInput
   }
 
@@ -12888,6 +12923,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUpdateManyWithoutBracketNestedInput
   }
 
@@ -12895,6 +12931,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUncheckedUpdateManyWithoutBracketNestedInput
   }
 
