@@ -169,7 +169,7 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
 exports.Prisma.BracketScalarFieldEnum = {
   id: 'id',
   title: 'title',
-  status: 'status',
+  duration: 'duration',
   createdAt: 'createdAt'
 };
 
@@ -185,8 +185,11 @@ exports.Prisma.MatchupScalarFieldEnum = {
   item1Id: 'item1Id',
   item2Id: 'item2Id',
   round: 'round',
+  index: 'index',
   votes1: 'votes1',
-  votes2: 'votes2'
+  votes2: 'votes2',
+  winnerId: 'winnerId',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {

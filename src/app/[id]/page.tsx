@@ -1,17 +1,8 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
 import { api } from "~/trpc/react";
-import { env } from "~/env";
 
-// 1. Initialize Supabase for Realtime updates
-const supabase = createClient(
-  env.NEXT_PUBLIC_SUPABASE_URL,
-  env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-);
-
-// 2. Set the global timer duration (e.g., 60 seconds)
 const VOTING_DURATION_S = 60;
 
 export default function BracketPage({
@@ -19,159 +10,169 @@ export default function BracketPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  // Unwrap the dynamic ID from the URL (Next.js 15 pattern)
   const { id: bracketId } = use(params);
-
-  // State for the countdown timer
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
 
-  // 3. Fetch Matchup Data
-  const { data: matchup, refetch } = api.bracket.getCurrentMatchup.useQuery(
+  const {
+    data: matchup,
+    refetch,
+    isLoading,
+  } = api.bracket.getCurrentMatchup.useQuery(
     { bracketId },
-    { refetchInterval: 10000 }, // Sync with server every 10s as a backup
+    { refetchInterval: 3000 },
   );
 
-  // 4. Voting Mutation
   const voteMutation = api.bracket.castVote.useMutation({
-    onSuccess: async () => {
-      await refetch();
+    onSuccess: () => void refetch(),
+  });
+
+  const advanceMutation = api.bracket.advanceMatchup.useMutation({
+    onSuccess: () => {
+      setTimeLeft(null);
+      void refetch();
     },
   });
 
-  // 5. Timer Logic (Synced to Database createdAt)
+  // Timer Logic
   useEffect(() => {
-    if (!matchup?.createdAt) return;
+    // 1. Guard Clause: If the match isn't "Active", don't run the timer.
+    // This happens if we're waiting for an opponent or if the server
+    // hasn't "started" this specific match yet.
+    if (!matchup?.createdAt || !matchup.item1Id || !matchup.item2Id) {
+      setTimeLeft(null);
+      return;
+    }
 
-    const calculate = () => {
-      // 1. Get the fixed time from the server/database
-      const start = new Date(matchup.createdAt).getTime();
-      // 2. Set the static end goal (Start + 60s)
-      const end = start + VOTING_DURATION_S * 1000;
-      // 3. Compare to the moving "now"
+    // 2. Variable for the interval so we can clean it up
+    let interval: NodeJS.Timeout;
+
+    const calculateTime = () => {
+      // Convert the DB timestamp to a JavaScript Date object
+      const start = new Date(matchup.createdAt!).getTime();
+
+      // Calculate end time: Start Time + (Duration from Slider * 1000ms)
+      // Fallback to 60 if for some reason duration is missing
+      const durationMs = (matchup.duration ?? 60) * 1000;
+      const end = start + durationMs;
+
       const now = Date.now();
-
       const diff = Math.max(0, Math.floor((end - now) / 1000));
+
       setTimeLeft(diff);
 
-      if (diff <= 0) clearInterval(interval);
+      // 3. Self-cleanup: If time is up, stop the interval locally
+      if (diff <= 0 && interval) {
+        clearInterval(interval);
+      }
     };
 
-    calculate();
-    const interval = setInterval(calculate, 1000);
-    return () => clearInterval(interval);
-  }, [matchup?.createdAt]);
+    // 4. Initial execution + start interval
+    interval = setInterval(calculateTime, 1000);
+    calculateTime();
 
-  // 6. Supabase Realtime Listener
-  useEffect(() => {
-    const channel = supabase
-      .channel("bracket-updates")
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "Matchup" },
-        () => void refetch(),
-      )
-      .subscribe();
-
+    // 5. Cleanup function for when the component unmounts or the matchup changes
     return () => {
-      void supabase.removeChannel(channel);
+      if (interval) clearInterval(interval);
     };
-  }, [refetch]);
 
-  // 7. Derived UI States
-  if (!matchup) {
+    // dependencies: the timer must recalculate if the matchup ID,
+    // the start time, or the duration changes.
+  }, [
+    matchup?.id,
+    matchup?.createdAt,
+    matchup?.duration,
+    matchup?.item1Id,
+    matchup?.item2Id,
+  ]);
+
+  // Auto-Advance
+  useEffect(() => {
+    if (
+      timeLeft === 0 &&
+      matchup &&
+      !matchup.winnerId &&
+      !advanceMutation.isPending
+    ) {
+      advanceMutation.mutate({ matchupId: matchup.id });
+    }
+  }, [timeLeft, matchup, advanceMutation]);
+
+  if (isLoading)
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
-        <p className="animate-pulse">Loading Bracket...</p>
+        Loading...
+      </div>
+    );
+
+  if (!matchup)
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-center text-white">
+        <h1 className="mb-4 text-5xl font-black text-indigo-400">
+          🏆 CHAMPION DECIDED
+        </h1>
+        <button
+          onClick={() => (window.location.href = "/")}
+          className="mt-8 rounded-full border border-slate-700 bg-slate-800 px-8 py-3"
+        >
+          New Bracket
+        </button>
+      </div>
+    );
+
+  // WAITING STATE: Match exists but is waiting for an opponent or a start trigger
+  if (!matchup.item1Id || !matchup.item2Id || !matchup.createdAt) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-center text-white">
+        <div className="flex animate-pulse flex-col items-center">
+          <div className="mb-6 h-12 w-12 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent"></div>
+          <h2 className="text-2xl font-bold">Waiting for Opponents...</h2>
+          <p className="mt-2 text-slate-400">
+            The bracket is progressing. Next match starting soon.
+          </p>
+        </div>
       </div>
     );
   }
 
-  const isVoting = voteMutation.isPending;
   const isExpired = timeLeft === 0;
-
-  // Determine Winner
-  const winner =
-    matchup.votes1 > matchup.votes2
-      ? matchup.item1Name
-      : matchup.votes2 > matchup.votes1
-        ? matchup.item2Name
-        : "Tie";
+  const isVoting = voteMutation.isPending || advanceMutation.isPending;
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-center text-white">
-      {/* Timer / Winner Header */}
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-white">
       <div className="mb-12">
-        {isExpired ? (
-          <div className="space-y-2">
-            <h2 className="animate-bounce text-5xl font-black tracking-widest text-yellow-400 uppercase">
-              Winner: {winner}
-            </h2>
-            <p className="text-slate-400">The battle has concluded.</p>
-          </div>
-        ) : (
-          <div className="inline-block rounded-full border border-white/10 bg-white/5 px-8 py-3">
-            <p className="text-sm tracking-widest text-slate-400 uppercase">
-              Time Remaining
-            </p>
-            <p className="font-mono text-4xl font-bold text-indigo-400">
-              {timeLeft}s
-            </p>
-          </div>
-        )}
+        <span className="font-mono text-sm tracking-widest text-indigo-400 uppercase">
+          Round {matchup.round}
+        </span>
+        <div className="mt-2 font-mono text-5xl">{timeLeft ?? "--"}s</div>
       </div>
 
-      <h1 className="mb-12 text-3xl font-light text-slate-300">
-        Which one is superior?
-      </h1>
-
-      {/* Matchup Controls */}
-      <div className="flex w-full max-w-3xl items-stretch gap-6">
-        {/* Option 1 */}
+      <div className="flex w-full max-w-4xl flex-col gap-6 md:flex-row">
         <button
           disabled={isVoting || isExpired}
           onClick={() =>
             voteMutation.mutate({ matchupId: matchup.id, item: 1 })
           }
-          className={`group relative flex-1 rounded-2xl border p-10 transition-all duration-300 ${isExpired && winner === matchup.item1Name ? "border-yellow-400 bg-yellow-400/10 shadow-[0_0_30px_rgba(250,204,21,0.2)]" : "border-slate-800 bg-slate-800/50"} ${!isVoting && !isExpired ? "hover:scale-105 hover:border-indigo-500 hover:bg-slate-800" : "cursor-not-allowed opacity-60"}`}
+          className={`flex-1 rounded-3xl border p-12 transition-all ${isExpired && matchup.votes1 >= matchup.votes2 ? "border-yellow-400 bg-yellow-400/10" : "border-slate-800 bg-slate-800/40"}`}
         >
-          <span className="block text-3xl font-bold">
-            {isVoting && voteMutation.variables?.item === 1
-              ? "..."
-              : matchup.item1Name}
-          </span>
-          <div className="mt-4 text-xl font-medium text-slate-500 group-hover:text-indigo-400">
-            {matchup.votes1} votes
-          </div>
+          <div className="text-3xl font-bold">{matchup.item1Name}</div>
+          <div className="mt-2 text-slate-500">{matchup.votes1} votes</div>
         </button>
 
-        <div className="flex items-center text-2xl font-black text-slate-700 italic">
+        <div className="flex items-center justify-center text-2xl font-black text-slate-700 italic">
           VS
         </div>
 
-        {/* Option 2 */}
         <button
           disabled={isVoting || isExpired}
           onClick={() =>
             voteMutation.mutate({ matchupId: matchup.id, item: 2 })
           }
-          className={`group relative flex-1 rounded-2xl border p-10 transition-all duration-300 ${isExpired && winner === matchup.item2Name ? "border-yellow-400 bg-yellow-400/10 shadow-[0_0_30px_rgba(250,204,21,0.2)]" : "border-slate-800 bg-slate-800/50"} ${!isVoting && !isExpired ? "hover:scale-105 hover:border-rose-500 hover:bg-slate-800" : "cursor-not-allowed opacity-60"}`}
+          className={`flex-1 rounded-3xl border p-12 transition-all ${isExpired && matchup.votes2 > matchup.votes1 ? "border-yellow-400 bg-yellow-400/10" : "border-slate-800 bg-slate-800/40"}`}
         >
-          <span className="block text-3xl font-bold">
-            {isVoting && voteMutation.variables?.item === 2
-              ? "..."
-              : matchup.item2Name}
-          </span>
-          <div className="mt-4 text-xl font-medium text-slate-500 group-hover:text-rose-400">
-            {matchup.votes2} votes
-          </div>
+          <div className="text-3xl font-bold">{matchup.item2Name}</div>
+          <div className="mt-2 text-slate-500">{matchup.votes2} votes</div>
         </button>
       </div>
-
-      {isVoting && (
-        <p className="mt-8 animate-pulse text-sm font-medium tracking-widest text-indigo-400 uppercase">
-          Registering Vote...
-        </p>
-      )}
     </main>
   );
 }

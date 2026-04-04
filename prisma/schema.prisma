@@ -77,8 +77,8 @@ model VerificationToken {
 model Bracket {
   id        String    @id @default(cuid())
   title     String
-  status    String    @default("OPEN")
-  createdAt DateTime  @default(now()) // Add this line
+  duration  Int       @default(60) // Duration in seconds
+  createdAt DateTime  @default(now())
   items     Item[]
   matchups  Matchup[]
 }
@@ -91,12 +91,19 @@ model Item {
 }
 
 model Matchup {
-  id          String   @id @default(cuid())
+  id        String    @id @default(cuid())
   bracketId   String
   bracket     Bracket  @relation(fields: [bracketId], references: [id])
-  item1Id     String
-  item2Id     String
+  
+  item1Id     String?  // Made optional because a Round 2 match 
+  item2Id     String?  // starts empty until Round 1 winners are decided
+  
   round       Int      @default(1)
+  index       Int      // Position in the round (0, 1, 2, 3...)
+  
   votes1      Int      @default(0)
   votes2      Int      @default(0)
+  winnerId    String?  // To lock the result
+
+  createdAt DateTime? 
 }

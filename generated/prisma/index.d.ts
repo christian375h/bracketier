@@ -7024,51 +7024,69 @@ export namespace Prisma {
 
   export type AggregateBracket = {
     _count: BracketCountAggregateOutputType | null
+    _avg: BracketAvgAggregateOutputType | null
+    _sum: BracketSumAggregateOutputType | null
     _min: BracketMinAggregateOutputType | null
     _max: BracketMaxAggregateOutputType | null
+  }
+
+  export type BracketAvgAggregateOutputType = {
+    duration: number | null
+  }
+
+  export type BracketSumAggregateOutputType = {
+    duration: number | null
   }
 
   export type BracketMinAggregateOutputType = {
     id: string | null
     title: string | null
-    status: string | null
+    duration: number | null
     createdAt: Date | null
   }
 
   export type BracketMaxAggregateOutputType = {
     id: string | null
     title: string | null
-    status: string | null
+    duration: number | null
     createdAt: Date | null
   }
 
   export type BracketCountAggregateOutputType = {
     id: number
     title: number
-    status: number
+    duration: number
     createdAt: number
     _all: number
   }
 
 
+  export type BracketAvgAggregateInputType = {
+    duration?: true
+  }
+
+  export type BracketSumAggregateInputType = {
+    duration?: true
+  }
+
   export type BracketMinAggregateInputType = {
     id?: true
     title?: true
-    status?: true
+    duration?: true
     createdAt?: true
   }
 
   export type BracketMaxAggregateInputType = {
     id?: true
     title?: true
-    status?: true
+    duration?: true
     createdAt?: true
   }
 
   export type BracketCountAggregateInputType = {
     id?: true
     title?: true
-    status?: true
+    duration?: true
     createdAt?: true
     _all?: true
   }
@@ -7111,6 +7129,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: BracketAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BracketSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: BracketMinAggregateInputType
@@ -7141,6 +7171,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: BracketCountAggregateInputType | true
+    _avg?: BracketAvgAggregateInputType
+    _sum?: BracketSumAggregateInputType
     _min?: BracketMinAggregateInputType
     _max?: BracketMaxAggregateInputType
   }
@@ -7148,9 +7180,11 @@ export namespace Prisma {
   export type BracketGroupByOutputType = {
     id: string
     title: string
-    status: string
+    duration: number
     createdAt: Date
     _count: BracketCountAggregateOutputType | null
+    _avg: BracketAvgAggregateOutputType | null
+    _sum: BracketSumAggregateOutputType | null
     _min: BracketMinAggregateOutputType | null
     _max: BracketMaxAggregateOutputType | null
   }
@@ -7172,7 +7206,7 @@ export namespace Prisma {
   export type BracketSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
-    status?: boolean
+    duration?: boolean
     createdAt?: boolean
     items?: boolean | Bracket$itemsArgs<ExtArgs>
     matchups?: boolean | Bracket$matchupsArgs<ExtArgs>
@@ -7182,25 +7216,25 @@ export namespace Prisma {
   export type BracketSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
-    status?: boolean
+    duration?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["bracket"]>
 
   export type BracketSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
-    status?: boolean
+    duration?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["bracket"]>
 
   export type BracketSelectScalar = {
     id?: boolean
     title?: boolean
-    status?: boolean
+    duration?: boolean
     createdAt?: boolean
   }
 
-  export type BracketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "status" | "createdAt", ExtArgs["result"]["bracket"]>
+  export type BracketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "duration" | "createdAt", ExtArgs["result"]["bracket"]>
   export type BracketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | Bracket$itemsArgs<ExtArgs>
     matchups?: boolean | Bracket$matchupsArgs<ExtArgs>
@@ -7218,7 +7252,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       title: string
-      status: string
+      duration: number
       createdAt: Date
     }, ExtArgs["result"]["bracket"]>
     composites: {}
@@ -7647,7 +7681,7 @@ export namespace Prisma {
   interface BracketFieldRefs {
     readonly id: FieldRef<"Bracket", 'String'>
     readonly title: FieldRef<"Bracket", 'String'>
-    readonly status: FieldRef<"Bracket", 'String'>
+    readonly duration: FieldRef<"Bracket", 'Int'>
     readonly createdAt: FieldRef<"Bracket", 'DateTime'>
   }
     
@@ -9149,12 +9183,14 @@ export namespace Prisma {
 
   export type MatchupAvgAggregateOutputType = {
     round: number | null
+    index: number | null
     votes1: number | null
     votes2: number | null
   }
 
   export type MatchupSumAggregateOutputType = {
     round: number | null
+    index: number | null
     votes1: number | null
     votes2: number | null
   }
@@ -9165,8 +9201,11 @@ export namespace Prisma {
     item1Id: string | null
     item2Id: string | null
     round: number | null
+    index: number | null
     votes1: number | null
     votes2: number | null
+    winnerId: string | null
+    createdAt: Date | null
   }
 
   export type MatchupMaxAggregateOutputType = {
@@ -9175,8 +9214,11 @@ export namespace Prisma {
     item1Id: string | null
     item2Id: string | null
     round: number | null
+    index: number | null
     votes1: number | null
     votes2: number | null
+    winnerId: string | null
+    createdAt: Date | null
   }
 
   export type MatchupCountAggregateOutputType = {
@@ -9185,20 +9227,25 @@ export namespace Prisma {
     item1Id: number
     item2Id: number
     round: number
+    index: number
     votes1: number
     votes2: number
+    winnerId: number
+    createdAt: number
     _all: number
   }
 
 
   export type MatchupAvgAggregateInputType = {
     round?: true
+    index?: true
     votes1?: true
     votes2?: true
   }
 
   export type MatchupSumAggregateInputType = {
     round?: true
+    index?: true
     votes1?: true
     votes2?: true
   }
@@ -9209,8 +9256,11 @@ export namespace Prisma {
     item1Id?: true
     item2Id?: true
     round?: true
+    index?: true
     votes1?: true
     votes2?: true
+    winnerId?: true
+    createdAt?: true
   }
 
   export type MatchupMaxAggregateInputType = {
@@ -9219,8 +9269,11 @@ export namespace Prisma {
     item1Id?: true
     item2Id?: true
     round?: true
+    index?: true
     votes1?: true
     votes2?: true
+    winnerId?: true
+    createdAt?: true
   }
 
   export type MatchupCountAggregateInputType = {
@@ -9229,8 +9282,11 @@ export namespace Prisma {
     item1Id?: true
     item2Id?: true
     round?: true
+    index?: true
     votes1?: true
     votes2?: true
+    winnerId?: true
+    createdAt?: true
     _all?: true
   }
 
@@ -9323,11 +9379,14 @@ export namespace Prisma {
   export type MatchupGroupByOutputType = {
     id: string
     bracketId: string
-    item1Id: string
-    item2Id: string
+    item1Id: string | null
+    item2Id: string | null
     round: number
+    index: number
     votes1: number
     votes2: number
+    winnerId: string | null
+    createdAt: Date | null
     _count: MatchupCountAggregateOutputType | null
     _avg: MatchupAvgAggregateOutputType | null
     _sum: MatchupSumAggregateOutputType | null
@@ -9355,8 +9414,11 @@ export namespace Prisma {
     item1Id?: boolean
     item2Id?: boolean
     round?: boolean
+    index?: boolean
     votes1?: boolean
     votes2?: boolean
+    winnerId?: boolean
+    createdAt?: boolean
     bracket?: boolean | BracketDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matchup"]>
 
@@ -9366,8 +9428,11 @@ export namespace Prisma {
     item1Id?: boolean
     item2Id?: boolean
     round?: boolean
+    index?: boolean
     votes1?: boolean
     votes2?: boolean
+    winnerId?: boolean
+    createdAt?: boolean
     bracket?: boolean | BracketDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matchup"]>
 
@@ -9377,8 +9442,11 @@ export namespace Prisma {
     item1Id?: boolean
     item2Id?: boolean
     round?: boolean
+    index?: boolean
     votes1?: boolean
     votes2?: boolean
+    winnerId?: boolean
+    createdAt?: boolean
     bracket?: boolean | BracketDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matchup"]>
 
@@ -9388,11 +9456,14 @@ export namespace Prisma {
     item1Id?: boolean
     item2Id?: boolean
     round?: boolean
+    index?: boolean
     votes1?: boolean
     votes2?: boolean
+    winnerId?: boolean
+    createdAt?: boolean
   }
 
-  export type MatchupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bracketId" | "item1Id" | "item2Id" | "round" | "votes1" | "votes2", ExtArgs["result"]["matchup"]>
+  export type MatchupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bracketId" | "item1Id" | "item2Id" | "round" | "index" | "votes1" | "votes2" | "winnerId" | "createdAt", ExtArgs["result"]["matchup"]>
   export type MatchupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     bracket?: boolean | BracketDefaultArgs<ExtArgs>
   }
@@ -9411,11 +9482,14 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       bracketId: string
-      item1Id: string
-      item2Id: string
+      item1Id: string | null
+      item2Id: string | null
       round: number
+      index: number
       votes1: number
       votes2: number
+      winnerId: string | null
+      createdAt: Date | null
     }, ExtArgs["result"]["matchup"]>
     composites: {}
   }
@@ -9845,8 +9919,11 @@ export namespace Prisma {
     readonly item1Id: FieldRef<"Matchup", 'String'>
     readonly item2Id: FieldRef<"Matchup", 'String'>
     readonly round: FieldRef<"Matchup", 'Int'>
+    readonly index: FieldRef<"Matchup", 'Int'>
     readonly votes1: FieldRef<"Matchup", 'Int'>
     readonly votes2: FieldRef<"Matchup", 'Int'>
+    readonly winnerId: FieldRef<"Matchup", 'String'>
+    readonly createdAt: FieldRef<"Matchup", 'DateTime'>
   }
     
 
@@ -10338,7 +10415,7 @@ export namespace Prisma {
   export const BracketScalarFieldEnum: {
     id: 'id',
     title: 'title',
-    status: 'status',
+    duration: 'duration',
     createdAt: 'createdAt'
   };
 
@@ -10360,8 +10437,11 @@ export namespace Prisma {
     item1Id: 'item1Id',
     item2Id: 'item2Id',
     round: 'round',
+    index: 'index',
     votes1: 'votes1',
-    votes2: 'votes2'
+    votes2: 'votes2',
+    winnerId: 'winnerId',
+    createdAt: 'createdAt'
   };
 
   export type MatchupScalarFieldEnum = (typeof MatchupScalarFieldEnum)[keyof typeof MatchupScalarFieldEnum]
@@ -10770,7 +10850,7 @@ export namespace Prisma {
     NOT?: BracketWhereInput | BracketWhereInput[]
     id?: StringFilter<"Bracket"> | string
     title?: StringFilter<"Bracket"> | string
-    status?: StringFilter<"Bracket"> | string
+    duration?: IntFilter<"Bracket"> | number
     createdAt?: DateTimeFilter<"Bracket"> | Date | string
     items?: ItemListRelationFilter
     matchups?: MatchupListRelationFilter
@@ -10779,7 +10859,7 @@ export namespace Prisma {
   export type BracketOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
-    status?: SortOrder
+    duration?: SortOrder
     createdAt?: SortOrder
     items?: ItemOrderByRelationAggregateInput
     matchups?: MatchupOrderByRelationAggregateInput
@@ -10791,7 +10871,7 @@ export namespace Prisma {
     OR?: BracketWhereInput[]
     NOT?: BracketWhereInput | BracketWhereInput[]
     title?: StringFilter<"Bracket"> | string
-    status?: StringFilter<"Bracket"> | string
+    duration?: IntFilter<"Bracket"> | number
     createdAt?: DateTimeFilter<"Bracket"> | Date | string
     items?: ItemListRelationFilter
     matchups?: MatchupListRelationFilter
@@ -10800,11 +10880,13 @@ export namespace Prisma {
   export type BracketOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
-    status?: SortOrder
+    duration?: SortOrder
     createdAt?: SortOrder
     _count?: BracketCountOrderByAggregateInput
+    _avg?: BracketAvgOrderByAggregateInput
     _max?: BracketMaxOrderByAggregateInput
     _min?: BracketMinOrderByAggregateInput
+    _sum?: BracketSumOrderByAggregateInput
   }
 
   export type BracketScalarWhereWithAggregatesInput = {
@@ -10813,7 +10895,7 @@ export namespace Prisma {
     NOT?: BracketScalarWhereWithAggregatesInput | BracketScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Bracket"> | string
     title?: StringWithAggregatesFilter<"Bracket"> | string
-    status?: StringWithAggregatesFilter<"Bracket"> | string
+    duration?: IntWithAggregatesFilter<"Bracket"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Bracket"> | Date | string
   }
 
@@ -10868,22 +10950,28 @@ export namespace Prisma {
     NOT?: MatchupWhereInput | MatchupWhereInput[]
     id?: StringFilter<"Matchup"> | string
     bracketId?: StringFilter<"Matchup"> | string
-    item1Id?: StringFilter<"Matchup"> | string
-    item2Id?: StringFilter<"Matchup"> | string
+    item1Id?: StringNullableFilter<"Matchup"> | string | null
+    item2Id?: StringNullableFilter<"Matchup"> | string | null
     round?: IntFilter<"Matchup"> | number
+    index?: IntFilter<"Matchup"> | number
     votes1?: IntFilter<"Matchup"> | number
     votes2?: IntFilter<"Matchup"> | number
+    winnerId?: StringNullableFilter<"Matchup"> | string | null
+    createdAt?: DateTimeNullableFilter<"Matchup"> | Date | string | null
     bracket?: XOR<BracketScalarRelationFilter, BracketWhereInput>
   }
 
   export type MatchupOrderByWithRelationInput = {
     id?: SortOrder
     bracketId?: SortOrder
-    item1Id?: SortOrder
-    item2Id?: SortOrder
+    item1Id?: SortOrderInput | SortOrder
+    item2Id?: SortOrderInput | SortOrder
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
+    winnerId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
     bracket?: BracketOrderByWithRelationInput
   }
 
@@ -10893,22 +10981,28 @@ export namespace Prisma {
     OR?: MatchupWhereInput[]
     NOT?: MatchupWhereInput | MatchupWhereInput[]
     bracketId?: StringFilter<"Matchup"> | string
-    item1Id?: StringFilter<"Matchup"> | string
-    item2Id?: StringFilter<"Matchup"> | string
+    item1Id?: StringNullableFilter<"Matchup"> | string | null
+    item2Id?: StringNullableFilter<"Matchup"> | string | null
     round?: IntFilter<"Matchup"> | number
+    index?: IntFilter<"Matchup"> | number
     votes1?: IntFilter<"Matchup"> | number
     votes2?: IntFilter<"Matchup"> | number
+    winnerId?: StringNullableFilter<"Matchup"> | string | null
+    createdAt?: DateTimeNullableFilter<"Matchup"> | Date | string | null
     bracket?: XOR<BracketScalarRelationFilter, BracketWhereInput>
   }, "id">
 
   export type MatchupOrderByWithAggregationInput = {
     id?: SortOrder
     bracketId?: SortOrder
-    item1Id?: SortOrder
-    item2Id?: SortOrder
+    item1Id?: SortOrderInput | SortOrder
+    item2Id?: SortOrderInput | SortOrder
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
+    winnerId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
     _count?: MatchupCountOrderByAggregateInput
     _avg?: MatchupAvgOrderByAggregateInput
     _max?: MatchupMaxOrderByAggregateInput
@@ -10922,11 +11016,14 @@ export namespace Prisma {
     NOT?: MatchupScalarWhereWithAggregatesInput | MatchupScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Matchup"> | string
     bracketId?: StringWithAggregatesFilter<"Matchup"> | string
-    item1Id?: StringWithAggregatesFilter<"Matchup"> | string
-    item2Id?: StringWithAggregatesFilter<"Matchup"> | string
+    item1Id?: StringNullableWithAggregatesFilter<"Matchup"> | string | null
+    item2Id?: StringNullableWithAggregatesFilter<"Matchup"> | string | null
     round?: IntWithAggregatesFilter<"Matchup"> | number
+    index?: IntWithAggregatesFilter<"Matchup"> | number
     votes1?: IntWithAggregatesFilter<"Matchup"> | number
     votes2?: IntWithAggregatesFilter<"Matchup"> | number
+    winnerId?: StringNullableWithAggregatesFilter<"Matchup"> | string | null
+    createdAt?: DateTimeNullableWithAggregatesFilter<"Matchup"> | Date | string | null
   }
 
   export type PostCreateInput = {
@@ -11253,7 +11350,7 @@ export namespace Prisma {
   export type BracketCreateInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
     items?: ItemCreateNestedManyWithoutBracketInput
     matchups?: MatchupCreateNestedManyWithoutBracketInput
@@ -11262,7 +11359,7 @@ export namespace Prisma {
   export type BracketUncheckedCreateInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
     items?: ItemUncheckedCreateNestedManyWithoutBracketInput
     matchups?: MatchupUncheckedCreateNestedManyWithoutBracketInput
@@ -11271,7 +11368,7 @@ export namespace Prisma {
   export type BracketUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUpdateManyWithoutBracketNestedInput
     matchups?: MatchupUpdateManyWithoutBracketNestedInput
@@ -11280,7 +11377,7 @@ export namespace Prisma {
   export type BracketUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUncheckedUpdateManyWithoutBracketNestedInput
     matchups?: MatchupUncheckedUpdateManyWithoutBracketNestedInput
@@ -11289,21 +11386,21 @@ export namespace Prisma {
   export type BracketCreateManyInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
   }
 
   export type BracketUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BracketUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -11350,71 +11447,92 @@ export namespace Prisma {
 
   export type MatchupCreateInput = {
     id?: string
-    item1Id: string
-    item2Id: string
+    item1Id?: string | null
+    item2Id?: string | null
     round?: number
+    index: number
     votes1?: number
     votes2?: number
+    winnerId?: string | null
+    createdAt?: Date | string | null
     bracket: BracketCreateNestedOneWithoutMatchupsInput
   }
 
   export type MatchupUncheckedCreateInput = {
     id?: string
     bracketId: string
-    item1Id: string
-    item2Id: string
+    item1Id?: string | null
+    item2Id?: string | null
     round?: number
+    index: number
     votes1?: number
     votes2?: number
+    winnerId?: string | null
+    createdAt?: Date | string | null
   }
 
   export type MatchupUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bracket?: BracketUpdateOneRequiredWithoutMatchupsNestedInput
   }
 
   export type MatchupUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     bracketId?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MatchupCreateManyInput = {
     id?: string
     bracketId: string
-    item1Id: string
-    item2Id: string
+    item1Id?: string | null
+    item2Id?: string | null
     round?: number
+    index: number
     votes1?: number
     votes2?: number
+    winnerId?: string | null
+    createdAt?: Date | string | null
   }
 
   export type MatchupUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MatchupUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     bracketId?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -11813,22 +11931,30 @@ export namespace Prisma {
   export type BracketCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
-    status?: SortOrder
+    duration?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type BracketAvgOrderByAggregateInput = {
+    duration?: SortOrder
   }
 
   export type BracketMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
-    status?: SortOrder
+    duration?: SortOrder
     createdAt?: SortOrder
   }
 
   export type BracketMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
-    status?: SortOrder
+    duration?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type BracketSumOrderByAggregateInput = {
+    duration?: SortOrder
   }
 
   export type BracketScalarRelationFilter = {
@@ -11860,12 +11986,16 @@ export namespace Prisma {
     item1Id?: SortOrder
     item2Id?: SortOrder
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
+    winnerId?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type MatchupAvgOrderByAggregateInput = {
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
   }
@@ -11876,8 +12006,11 @@ export namespace Prisma {
     item1Id?: SortOrder
     item2Id?: SortOrder
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
+    winnerId?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type MatchupMinOrderByAggregateInput = {
@@ -11886,12 +12019,16 @@ export namespace Prisma {
     item1Id?: SortOrder
     item2Id?: SortOrder
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
+    winnerId?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type MatchupSumOrderByAggregateInput = {
     round?: SortOrder
+    index?: SortOrder
     votes1?: SortOrder
     votes2?: SortOrder
   }
@@ -12759,20 +12896,26 @@ export namespace Prisma {
 
   export type MatchupCreateWithoutBracketInput = {
     id?: string
-    item1Id: string
-    item2Id: string
+    item1Id?: string | null
+    item2Id?: string | null
     round?: number
+    index: number
     votes1?: number
     votes2?: number
+    winnerId?: string | null
+    createdAt?: Date | string | null
   }
 
   export type MatchupUncheckedCreateWithoutBracketInput = {
     id?: string
-    item1Id: string
-    item2Id: string
+    item1Id?: string | null
+    item2Id?: string | null
     round?: number
+    index: number
     votes1?: number
     votes2?: number
+    winnerId?: string | null
+    createdAt?: Date | string | null
   }
 
   export type MatchupCreateOrConnectWithoutBracketInput = {
@@ -12832,17 +12975,20 @@ export namespace Prisma {
     NOT?: MatchupScalarWhereInput | MatchupScalarWhereInput[]
     id?: StringFilter<"Matchup"> | string
     bracketId?: StringFilter<"Matchup"> | string
-    item1Id?: StringFilter<"Matchup"> | string
-    item2Id?: StringFilter<"Matchup"> | string
+    item1Id?: StringNullableFilter<"Matchup"> | string | null
+    item2Id?: StringNullableFilter<"Matchup"> | string | null
     round?: IntFilter<"Matchup"> | number
+    index?: IntFilter<"Matchup"> | number
     votes1?: IntFilter<"Matchup"> | number
     votes2?: IntFilter<"Matchup"> | number
+    winnerId?: StringNullableFilter<"Matchup"> | string | null
+    createdAt?: DateTimeNullableFilter<"Matchup"> | Date | string | null
   }
 
   export type BracketCreateWithoutItemsInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
     matchups?: MatchupCreateNestedManyWithoutBracketInput
   }
@@ -12850,7 +12996,7 @@ export namespace Prisma {
   export type BracketUncheckedCreateWithoutItemsInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
     matchups?: MatchupUncheckedCreateNestedManyWithoutBracketInput
   }
@@ -12874,7 +13020,7 @@ export namespace Prisma {
   export type BracketUpdateWithoutItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     matchups?: MatchupUpdateManyWithoutBracketNestedInput
   }
@@ -12882,7 +13028,7 @@ export namespace Prisma {
   export type BracketUncheckedUpdateWithoutItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     matchups?: MatchupUncheckedUpdateManyWithoutBracketNestedInput
   }
@@ -12890,7 +13036,7 @@ export namespace Prisma {
   export type BracketCreateWithoutMatchupsInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
     items?: ItemCreateNestedManyWithoutBracketInput
   }
@@ -12898,7 +13044,7 @@ export namespace Prisma {
   export type BracketUncheckedCreateWithoutMatchupsInput = {
     id?: string
     title: string
-    status?: string
+    duration?: number
     createdAt?: Date | string
     items?: ItemUncheckedCreateNestedManyWithoutBracketInput
   }
@@ -12922,7 +13068,7 @@ export namespace Prisma {
   export type BracketUpdateWithoutMatchupsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUpdateManyWithoutBracketNestedInput
   }
@@ -12930,7 +13076,7 @@ export namespace Prisma {
   export type BracketUncheckedUpdateWithoutMatchupsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ItemUncheckedUpdateManyWithoutBracketNestedInput
   }
@@ -13053,11 +13199,14 @@ export namespace Prisma {
 
   export type MatchupCreateManyBracketInput = {
     id?: string
-    item1Id: string
-    item2Id: string
+    item1Id?: string | null
+    item2Id?: string | null
     round?: number
+    index: number
     votes1?: number
     votes2?: number
+    winnerId?: string | null
+    createdAt?: Date | string | null
   }
 
   export type ItemUpdateWithoutBracketInput = {
@@ -13077,29 +13226,38 @@ export namespace Prisma {
 
   export type MatchupUpdateWithoutBracketInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MatchupUncheckedUpdateWithoutBracketInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MatchupUncheckedUpdateManyWithoutBracketInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item1Id?: StringFieldUpdateOperationsInput | string
-    item2Id?: StringFieldUpdateOperationsInput | string
+    item1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    item2Id?: NullableStringFieldUpdateOperationsInput | string | null
     round?: IntFieldUpdateOperationsInput | number
+    index?: IntFieldUpdateOperationsInput | number
     votes1?: IntFieldUpdateOperationsInput | number
     votes2?: IntFieldUpdateOperationsInput | number
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
 
