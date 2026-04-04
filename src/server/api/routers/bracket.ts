@@ -103,6 +103,24 @@ export const bracketRouter = createTRPCRouter({
       });
     }),
 
+  getWinner: publicProcedure
+    .input(z.object({ bracketId: z.string() }))
+    .query(async ({ ctx, input }) => {
+      // The final matchup is the one with the highest round number
+      const finalMatchup = await ctx.db.matchup.findFirst({
+        where: { bracketId: input.bracketId, winnerId: { not: null } },
+        orderBy: { round: "desc" },
+      });
+
+      if (!finalMatchup?.winnerId) return null;
+
+      const winner = await ctx.db.item.findUnique({
+        where: { id: finalMatchup.winnerId },
+      });
+
+      return winner;
+    }),
+
   advanceMatchup: publicProcedure
     .input(z.object({ matchupId: z.string() }))
     .mutation(async ({ ctx, input }) => {
