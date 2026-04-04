@@ -3,8 +3,6 @@
 import { use, useEffect, useState } from "react";
 import { api } from "~/trpc/react";
 
-const VOTING_DURATION_S = 60;
-
 export default function BracketPage({
   params,
 }: {
@@ -35,48 +33,24 @@ export default function BracketPage({
 
   // Timer Logic
   useEffect(() => {
-    // 1. Guard Clause: If the match isn't "Active", don't run the timer.
-    // This happens if we're waiting for an opponent or if the server
-    // hasn't "started" this specific match yet.
     if (!matchup?.createdAt || !matchup.item1Id || !matchup.item2Id) {
       setTimeLeft(null);
       return;
     }
 
-    // 2. Variable for the interval so we can clean it up
-    let interval: NodeJS.Timeout;
-
     const calculateTime = () => {
-      // Convert the DB timestamp to a JavaScript Date object
       const start = new Date(matchup.createdAt!).getTime();
-
-      // Calculate end time: Start Time + (Duration from Slider * 1000ms)
-      // Fallback to 60 if for some reason duration is missing
       const durationMs = (matchup.duration ?? 60) * 1000;
       const end = start + durationMs;
-
       const now = Date.now();
       const diff = Math.max(0, Math.floor((end - now) / 1000));
-
       setTimeLeft(diff);
-
-      // 3. Self-cleanup: If time is up, stop the interval locally
-      if (diff <= 0 && interval) {
-        clearInterval(interval);
-      }
     };
 
-    // 4. Initial execution + start interval
-    interval = setInterval(calculateTime, 1000);
+    const interval = setInterval(calculateTime, 1000); // ✅ const instead of let
     calculateTime();
 
-    // 5. Cleanup function for when the component unmounts or the matchup changes
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-
-    // dependencies: the timer must recalculate if the matchup ID,
-    // the start time, or the duration changes.
+    return () => clearInterval(interval);
   }, [
     matchup?.id,
     matchup?.createdAt,
@@ -119,7 +93,6 @@ export default function BracketPage({
       </div>
     );
 
-  // WAITING STATE: Match exists but is waiting for an opponent or a start trigger
   if (!matchup.item1Id || !matchup.item2Id || !matchup.createdAt) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-center text-white">
